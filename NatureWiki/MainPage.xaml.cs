@@ -8,12 +8,35 @@ namespace NatureWiki
         public MainPage()
         {
             InitializeComponent();
-            ApiConnection();
+            WeatherCard.IsVisible = false;
+            Loaded += OnPageLoaded;
+            GetLocation();
         }
 
-        private async void ApiConnection()
+        private async void OnPageLoaded(object sender, EventArgs e)
         {
-            string url = "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m&current=weather_code";
+            await GetLocation();
+        }
+
+        private async Task GetLocation()
+        {
+            var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
+
+            if (status != PermissionStatus.Granted)
+            {
+                status = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
+            }
+
+            if (status == PermissionStatus.Granted)
+            {
+                var location = await Geolocation.GetLocationAsync();
+                ApiConnection(location.Latitude, location.Longitude);
+            }
+        }
+
+        private async void ApiConnection(double latitude, double longitude)
+        {
+            string url = $"https://api.open-meteo.com/v1/forecast?latitude={latitude}&longitude={longitude}&current=temperature_2m&current=weather_code";
 
             try
             {
