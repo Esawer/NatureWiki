@@ -10,7 +10,6 @@ namespace NatureWiki
             InitializeComponent();
             WeatherCard.IsVisible = false;
             Loaded += OnPageLoaded;
-            GetLocation();
         }
 
         private async void OnPageLoaded(object sender, EventArgs e)
@@ -49,8 +48,6 @@ namespace NatureWiki
                     JsonElement temperatureElement = root.GetProperty("temperature_2m");
                     JsonElement weatherCodeElement = root.GetProperty("weather_code");
 
-                    WeatherCard.IsVisible = true;
-
                     int weatherCode = weatherCodeElement.GetInt32();
                     double temperature = double.Parse(temperatureElement.ToString());
 
@@ -58,6 +55,7 @@ namespace NatureWiki
 
                     WeatherInfoLabel.Text = GetWeatherInfo(weatherCode).Kind;
                     ApiImage.Source = GetWeatherInfo(weatherCode).Icon;
+                    WeatherCard.IsVisible = true;
                 }
                 else 
                 {
