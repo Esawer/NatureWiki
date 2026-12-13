@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:NatureWiki.ViewModels"
+             xmlns:models="clr-namespace:NatureWiki.Models"
+             x:Class="NatureWiki.MainPage"
+             x:DataType="vm:ArticleViewModel"
+             Title="NatureWiki"
+             BackgroundColor="{StaticResource DustGrey}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="20">
+
+            <VerticalStackLayout Spacing="5"
+                                 Padding="0,10,0,5">
+
+                <Label Text="NatureWiki"
+                       FontSize="34"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource PineTeal}"/>
+
+                <Label Text="Odkrywaj świat natury"
+                       FontSize="16"
+                       TextColor="{StaticResource HunterGreen}"/>
+
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Kategorie"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource PineTeal}"/>
+
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="10"
+                      RowSpacing="10">
+
+                    <Button Grid.Row="0"
+                            Grid.Column="0"
+                            Text="Poradnik"
+                            BackgroundColor="{StaticResource HunterGreen}"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Command="{Binding SelectCategoryCommand}"
+                            CommandParameter="{x:Static models:ArticleType.HOW_TO}"/>
+
+                    <Button Grid.Row="0"
+                            Grid.Column="1"
+                            Text="Rośliny"
+                            BackgroundColor="{StaticResource Fern}"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Command="{Binding SelectCategoryCommand}"
+                            CommandParameter="{x:Static models:ArticleType.PLANTS}"/>
+
+                    <Button Grid.Row="1"
+                            Grid.Column="0"
+                            Text="Wyjaśnienie"
+                            BackgroundColor="{StaticResource PineTeal}"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Command="{Binding SelectCategoryCommand}"
+                            CommandParameter="{x:Static models:ArticleType.EXPLAINER}"/>
+
+                    <Button Grid.Row="1"
+                            Grid.Column="1"
+                            Text="Wydarzenia"
+                            BackgroundColor="{StaticResource HunterGreen}"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Command="{Binding SelectCategoryCommand}"
+                            CommandParameter="{x:Static models:ArticleType.EVENTS}"/>
+
+                </Grid>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

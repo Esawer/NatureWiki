@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:NatureWiki.ViewModels"
+             xmlns:models="clr-namespace:NatureWiki.Models"
+             x:Class="NatureWiki.CategoryPage"
+             x:DataType="vm:CategoryPageViewModel"
+             Title="Kategoria"
+             BackgroundColor="{StaticResource DustGrey}">
+
+    <Grid RowDefinitions="Auto,*"
+          Padding="20">
+
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="8"
+                             Margin="0,10,0,20">
+
+            <Label Text="{Binding SelectedCategoryName}"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource PineTeal}"/>
+
+            <Label Text="Odkrywaj artykuły z tej kategorii"
+                   FontSize="15"
+                   TextColor="{StaticResource HunterGreen}"/>
+
+            <BoxView HeightRequest="3"
+                     BackgroundColor="{StaticResource Fern}"
+                     HorizontalOptions="Start"
+                     WidthRequest="70"/>
+
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Articles}"
+                        SelectionMode="None"
+                        Margin="0,0,0,65">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Spacing="10"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Center">
+
+                    <Label Text="Brak artykułów"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PineTeal}"
+                           HorizontalTextAlignment="Center"/>
+
+                    <Label Text="W tej kategorii nie ma jeszcze artykułów."
+                           FontSize="14"
+                           TextColor="{StaticResource HunterGreen}"
+                           HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Article">
+
+                    <Border Stroke="{StaticResource DrySage}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 15"
+                            Padding="12"
+                            Margin="0,0,0,120"
+                            BackgroundColor="{StaticResource DrySage}">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenArticleCommand}"
+                                CommandParameter="{Binding .}"/>
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="*"
+                              ColumnSpacing="15">
+
+                            <VerticalStackLayout Grid.Column="0"
+                                                 Spacing="8"
+                                                 VerticalOptions="Center">
+
+                                <Label Text="{Binding headline}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource PineTeal}"
+                                       MaxLines="2"/>
+
+                                <Label Text="{Binding lead}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource HunterGreen}"
+                                       MaxLines="3"
+                                       LineBreakMode="TailTruncation"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Button Grid.Row="1"
+                Text="Powrót"
+                Command="{Binding GoBackCommand}"
+                BackgroundColor="{StaticResource PineTeal}"
+                TextColor="White"
+                CornerRadius="12"
+                VerticalOptions="End"
+                HorizontalOptions="End"
+                Margin="0,0,0,10"/>
+
+    </Grid>
+
+</ContentPage>

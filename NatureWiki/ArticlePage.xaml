@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:NatureWiki.ViewModels"
+             x:Class="NatureWiki.ArticlePage"
+             x:DataType="vm:ArticlePageViewModel"
+             Title="Artykuł"
+             BackgroundColor="{StaticResource DustGrey}">
+
+    <Grid RowDefinitions="*,Auto"
+          Padding="20">
+
+        <ScrollView Grid.Row="0">
+
+            <VerticalStackLayout Spacing="15">
+
+                <Label Text="{Binding Article.headline}"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource PineTeal}"/>
+
+                <Label Text="{Binding Article.TypeName}"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource HunterGreen}"/>
+
+                <BoxView HeightRequest="3"
+                         BackgroundColor="{StaticResource Fern}"
+                         HorizontalOptions="Start"
+                         WidthRequest="70"/>
+
+                <Label Text="{Binding Article.lead}"
+                       FontSize="17"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource HunterGreen}"
+                       LineBreakMode="WordWrap"/>
+
+                <Label Text="{Binding Article.content}"
+                       FontSize="16"
+                       TextColor="{StaticResource PineTeal}"
+                       LineBreakMode="WordWrap"/>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <Button Grid.Row="1"
+                Text="Powrót"
+                Command="{Binding GoBackCommand}"
+                BackgroundColor="{StaticResource PineTeal}"
+                TextColor="White"
+                CornerRadius="12"
+                HorizontalOptions="End"
+                Margin="0,15,0,0"/>
+
+    </Grid>
+
+</ContentPage>

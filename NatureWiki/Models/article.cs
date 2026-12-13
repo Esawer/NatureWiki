@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using SQLite;
 
-namespace edziennik.Models
+namespace NatureWiki.Models
 {
 
     public enum ArticleType
@@ -24,5 +24,20 @@ namespace edziennik.Models
         public string content { get; set; } = "";
         public string photo { get; set; } = "";
 
+
+
+        public static string GetArticleTypeName(ArticleType type)
+        {
+            return type switch
+            {
+                ArticleType.HOW_TO => "Poradnik",
+                ArticleType.PLANTS => "Rośliny",
+                ArticleType.EXPLAINER => "Wyjaśnienie",
+                ArticleType.EVENTS => "Wydarzenia",
+                _ => "Nieznany typ artykułu"
+            };
+        }
+    
+        public string TypeName => GetArticleTypeName(type);
     }
 }
