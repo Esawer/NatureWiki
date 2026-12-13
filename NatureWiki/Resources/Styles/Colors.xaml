@@ -41,4 +41,12 @@
     <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
     <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
     <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+
+    <!-- Kolory z palety z Coolors -->
+    <!--https://coolors.co/palette/dad7cd-a3b18a-588157-3a5a40-344e41-->
+    <Color x:Key="DustGrey">#DAD7CD</Color>
+    <Color x:Key="DrySage">#A3B18A</Color>
+    <Color x:Key="Fern">#588157</Color>
+    <Color x:Key="HunterGreen">#3A5A40</Color>
+    <Color x:Key="PineTeal">#344E41</Color>
 </ResourceDictionary>
