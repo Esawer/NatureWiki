@@ -4,7 +4,7 @@
 
 ## ✨ Funkcje
 
-- 📖 Przeglądanie poradników i treści ogrodniczych *(uzupełnij o pozostałe funkcje)*
+- 📖 Przeglądanie poradników i treści ogrodniczych
 - 🌤️ Widżet pogodowy z aktualnymi warunkami atmosferycznymi
 
 ## 🛠️ Tech Stack
