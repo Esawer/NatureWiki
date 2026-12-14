@@ -1,4 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+Prototype page kept for reference only. It is intentionally NOT compiled:
+the file extension was changed from .xaml to .xaml.txt because a fully commented
+XAML document has no root element and breaks the XAML source generator
+(MAUIG1001: Root element is missing).
+
+It also declared the same x:Class="NatureWiki.MainPage" as MainPage.xaml, which
+produced duplicate InitializeComponent errors (CS0111).
+
+To re-enable it: rename this file back to prototyp-MainPage.xaml, uncomment the
+markup below, and remove or rename MainPage.xaml + MainPage.xaml.cs first.
+Furthermore prototyp-MainPage.xaml.cs has to be uncommented as well.
+
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:NatureWiki.ViewModels"
@@ -82,3 +95,4 @@
     </ScrollView>
 
 </ContentPage>
+-->
