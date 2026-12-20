@@ -5,53 +5,50 @@
              xmlns:models="clr-namespace:NatureWiki.Models"
              x:Class="NatureWiki.CategoryPage"
              x:DataType="vm:CategoryPageViewModel"
-             Title="Kategoria"
+             Shell.NavBarIsVisible="False"
              BackgroundColor="{StaticResource DustGrey}">
 
-    <Grid RowDefinitions="Auto,*"
-          Padding="20">
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="20"
+          RowSpacing="12">
 
+        <!-- Nagłówek kategorii -->
         <VerticalStackLayout Grid.Row="0"
-                             Spacing="8"
-                             Margin="0,10,0,20">
-
+                             Spacing="6"
+                             Margin="0,4,0,2">
             <Label Text="{Binding SelectedCategoryName}"
-                   FontSize="28"
+                   FontSize="30"
                    FontAttributes="Bold"
                    TextColor="{StaticResource PineTeal}"/>
-
-            <Label Text="Odkrywaj artykuły z tej kategorii"
-                   FontSize="15"
-                   TextColor="{StaticResource HunterGreen}"/>
-
             <BoxView HeightRequest="3"
                      BackgroundColor="{StaticResource Fern}"
                      HorizontalOptions="Start"
                      WidthRequest="70"/>
-
         </VerticalStackLayout>
 
+        <!-- Lista artykułów -->
         <CollectionView Grid.Row="1"
                         ItemsSource="{Binding Articles}"
-                        SelectionMode="None"
-                        Margin="0,0,0,65">
+                        SelectionMode="None">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical"
+                                   ItemSpacing="8"/>
+            </CollectionView.ItemsLayout>
 
             <CollectionView.EmptyView>
                 <VerticalStackLayout Spacing="10"
                                      HorizontalOptions="Center"
                                      VerticalOptions="Center">
-
                     <Label Text="Brak artykułów"
                            FontSize="22"
                            FontAttributes="Bold"
                            TextColor="{StaticResource PineTeal}"
                            HorizontalTextAlignment="Center"/>
-
                     <Label Text="W tej kategorii nie ma jeszcze artykułów."
                            FontSize="14"
                            TextColor="{StaticResource HunterGreen}"
                            HorizontalTextAlignment="Center"/>
-
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
 
@@ -59,11 +56,10 @@
                 <DataTemplate x:DataType="models:Article">
 
                     <Border Stroke="{StaticResource DrySage}"
-                            StrokeThickness="1"
-                            StrokeShape="RoundRectangle 15"
-                            Padding="12"
-                            Margin="0,0,0,120"
-                            BackgroundColor="{StaticResource DrySage}">
+                            StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="16"
+                            BackgroundColor="#F4F3EE">
 
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer
@@ -71,28 +67,20 @@
                                 CommandParameter="{Binding .}"/>
                         </Border.GestureRecognizers>
 
-                        <Grid ColumnDefinitions="*"
-                              ColumnSpacing="15">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding headline}"
+                                   FontSize="17"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource PineTeal}"
+                                   MaxLines="2"
+                                   LineBreakMode="TailTruncation"/>
 
-                            <VerticalStackLayout Grid.Column="0"
-                                                 Spacing="8"
-                                                 VerticalOptions="Center">
-
-                                <Label Text="{Binding headline}"
-                                       FontSize="18"
-                                       FontAttributes="Bold"
-                                       TextColor="{StaticResource PineTeal}"
-                                       MaxLines="2"/>
-
-                                <Label Text="{Binding lead}"
-                                       FontSize="14"
-                                       TextColor="{StaticResource HunterGreen}"
-                                       MaxLines="3"
-                                       LineBreakMode="TailTruncation"/>
-
-                            </VerticalStackLayout>
-
-                        </Grid>
+                            <Label Text="{Binding lead}"
+                                   FontSize="14"
+                                   TextColor="{StaticResource HunterGreen}"
+                                   MaxLines="3"
+                                   LineBreakMode="TailTruncation"/>
+                        </VerticalStackLayout>
 
                     </Border>
 
@@ -101,15 +89,15 @@
 
         </CollectionView>
 
-        <Button Grid.Row="1"
-                Text="Powrót"
+        <Button Grid.Row="2"
+                Text="← Powrót"
                 Command="{Binding GoBackCommand}"
                 BackgroundColor="{StaticResource PineTeal}"
                 TextColor="White"
+                FontAttributes="Bold"
                 CornerRadius="12"
-                VerticalOptions="End"
                 HorizontalOptions="End"
-                Margin="0,0,0,10"/>
+                Padding="20,10"/>
 
     </Grid>
 
