@@ -70,8 +70,6 @@
                 </Grid>
             </Border>
 
-<<<<<<< Updated upstream
-=======
             <!-- Artykuły według kategorii -->
             <VerticalStackLayout Spacing="10">
                 <Label Text="Artykuły według kategorii"
@@ -134,7 +132,6 @@
                 </Grid>
             </VerticalStackLayout>
 
->>>>>>> Stashed changes
         </VerticalStackLayout>
     </ScrollView>
 
